@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary Meta Tags -->
+    <title>Agun Medias | Digital Marketing & Media Production</title>
+    <meta name="title" content="Agun Medias | Digital Marketing & Media Production">
+    <meta name="description" content="Agun Medias is a premier service provider specializing in social media content creation, advertising, and high-end media production.">
+    
+    <!-- Favicon -->
+    <!-- Note: Favicon links are kept but may not display in preview without the actual file -->
+    <link rel="icon" type="image/png" href="fav.png">
+    <link rel="apple-touch-icon" href="fav.png">
+
+    <!-- Styles & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap');
+
+        :root {
+            --ignite-orange: #F26522;
+            --obsidian-black: #050505;
+            --whatsapp-green: #25D366;
+            --container-max: 1400px;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--obsidian-black);
+            color: white;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .text-ignite { color: var(--ignite-orange); }
+        .bg-ignite { background-color: var(--ignite-orange); }
+        
+        .nav-glass {
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .wrapper {
+            width: 90%;
+            max-width: var(--container-max);
+            margin: 0 auto;
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(20, 20, 20, 0.9), rgba(10, 10, 10, 0.9));
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            padding: clamp(1.5rem, 4vw, 2.5rem);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+            transition: 0.5s;
+        }
+
+        .glass-card:hover::before {
+            left: 100%;
+        }
+
+        .glass-card:hover {
+            border-color: var(--ignite-orange);
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        h1 { font-size: clamp(2.5rem, 8vw, 5.5rem); }
+        h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
+        h3 { font-size: clamp(1.25rem, 3vw, 1.75rem); }
+        p { font-size: clamp(1rem, 1.2vw, 1.125rem); }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #fff 30%, var(--ignite-orange) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 50vw;
+            height: 50vw;
+            background: var(--ignite-orange);
+            filter: blur(180px);
+            opacity: 0.07;
+            z-index: -1;
+            border-radius: 50%;
+            animation: pulse-glow 8s infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            from { opacity: 0.05; transform: scale(1); }
+            to { opacity: 0.1; transform: scale(1.1); }
+        }
+
+        .btn-primary {
+            background: var(--ignite-orange);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(242, 101, 34, 0.3);
+            filter: brightness(1.1);
+        }
+
+        .auto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+            gap: 2rem;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--whatsapp-green);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .whatsapp-pulse {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--whatsapp-green);
+            border-radius: 50%;
+            z-index: -1;
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* Custom Dropdown Styles */
+        .custom-select-wrapper {
+            position: relative;
+            user-select: none;
+        }
+
+        .custom-select-trigger {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.25rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .custom-select-wrapper.open .custom-select-trigger {
+            border-color: var(--ignite-orange);
+            background: rgba(242, 101, 34, 0.05);
+        }
+
+        .custom-options {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            background: #0f0f0f;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            overflow: hidden;
+            display: none;
+            z-index: 100;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            backdrop-filter: blur(20px);
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .custom-select-wrapper.open .custom-options {
+            display: block;
+            animation: selectSlideIn 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        @keyframes selectSlideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .custom-optgroup-label {
+            padding: 0.75rem 1.25rem 0.25rem;
+            font-size: 0.65rem;
+            font-weight: 800;
+            color: var(--ignite-orange);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.8;
+        }
+
+        .custom-option {
+            padding: 0.75rem 1.25rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .custom-option:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            padding-left: 1.5rem;
+        }
+
+        .custom-option.selected {
+            background: rgba(242, 101, 34, 0.1);
+            color: var(--ignite-orange);
+            font-weight: 600;
+        }
+
+        /* Scrollbar for dropdown */
+        .custom-options::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-options::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-options::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        /* Country Flag/Icon Placeholder logic */
+        .flag-icon {
+            width: 18px;
+            height: 12px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 2px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.link/4nbyhl" target="_blank" class="whatsapp-float" aria-label="Contact us on WhatsApp">
+        <div class="whatsapp-pulse"></div>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <header class="fixed w-full z-50 nav-glass" id="header">
+        <nav class="wrapper py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-ignite rounded flex items-center justify-center">
+                    <i class="fas fa-fire text-white text-sm"></i>
+                </div>
+                <span class="text-xl font-extrabold tracking-tighter uppercase">Agun <span class="text-ignite">Medias</span></span>
+            </a>
+            
+            <ul class="hidden lg:flex gap-10 text-[11px] font-bold uppercase tracking-widest text-gray-400">
+                <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+                <li><a href="#packages" class="hover:text-white transition-colors">Packages</a></li>
+                <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+            </ul>
+
+            <a href="#contact" class="btn-primary px-6 rounded-full text-[10px] uppercase tracking-widest text-white">Get Started</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative min-h-screen flex flex-col justify-center pt-20 overflow-hidden">
+            <div class="hero-glow top-0 right-0"></div>
+            <div class="wrapper">
+                <div class="max-w-4xl mx-auto text-center">
+                    <div data-aos="fade-up" data-aos-duration="1000">
+                        <div class="inline-block px-4 py-1 rounded-full border border-orange-500/20 bg-orange-500/5 mb-6">
+                            <span class="text-[10px] font-black uppercase tracking-[0.2em] text-orange-400">Digital Marketing & Media Production</span>
+                        </div>
+                        <h1 class="font-extrabold leading-[1.1] mb-8">
+                            Igniting Brands Through <span class="gradient-text">Visual Excellence.</span>
+                        </h1>
+                        <p class="text-gray-400 mb-12 font-light max-w-2xl mx-auto">
+                            Primarily focused on Social Media Content Creation and Advertising. We combine cinematic media production with data-driven marketing to dominate your industry.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                            <a href="#services" class="btn-primary px-10 rounded-lg text-xs uppercase tracking-widest">Our Services</a>
+                            <a href="#packages" class="inline-flex items-center justify-center px-10 rounded-lg text-xs font-bold tracking-widest border border-white/10 hover:bg-white/5 transition-all uppercase min-h-[48px]">View Packages</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-24 bg-[#080808]">
+            <div class="wrapper">
+                <div class="mb-16" data-aos="fade-up">
+                    <h2 class="font-extrabold mb-4">Core Services</h2>
+                    <p class="text-gray-500 max-w-lg">Comprehensive digital solutions engineered for growth.</p>
+                </div>
+                
+                <div class="auto-grid">
+                    <!-- Content Creation -->
+                    <article class="glass-card rounded-2xl" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fas fa-pen-nib text-3xl text-ignite mb-6"></i>
+                        <h3 class="font-bold mb-4">Content Creation</h3>
+                        <p class="text-gray-500 text-sm mb-6">End-to-end execution: Scripting, Shooting, Editing, and Distribution across all social platforms.</p>
+                        <ul class="text-[10px] uppercase tracking-widest font-bold text-gray-400 space-y-2">
+                            <li><i class="fas fa-check text-ignite mr-2"></i> Viral Scripting</li>
+                            <li><i class="fas fa-check text-ignite mr-2"></i> Multi-Platform Distro</li>
+                        </ul>
+                    </article>
+
+                    <!-- Ads Production -->
+                    <article class="glass-card rounded-2xl border-orange-500/20" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-ad text-3xl text-ignite mb-6"></i>
+                        <h3 class="font-bold mb-4">Ads Production</h3>
+                        <p class="text-gray-500 text-sm mb-6">High-impact advertising assets designed for conversion on Social Media and Theater screens.</p>
+                        <ul class="text-[10px] uppercase tracking-widest font-bold text-gray-400 space-y-2">
+                            <li><i class="fas fa-check text-ignite mr-2"></i> Social Media Ads</li>
+                            <li><i class="fas fa-check text-ignite mr-2"></i> Theater Commercials</li>
+                        </ul>
+                    </article>
+
+                    <!-- Video Editing -->
+                    <article class="glass-card rounded-2xl" data-aos="fade-up" data-aos-delay="300">
+                        <i class="fas fa-cut text-3xl text-ignite mb-6"></i>
+                        <h3 class="font-bold mb-4">Video Editing</h3>
+                        <p class="text-gray-500 text-sm mb-6">Advanced post-production, color grading, and sound design to turn raw footage into cinematic masterpieces.</p>
+                        <ul class="text-[10px] uppercase tracking-widest font-bold text-gray-400 space-y-2">
+                            <li><i class="fas fa-check text-ignite mr-2"></i> Premium Grading</li>
+                            <li><i class="fas fa-check text-ignite mr-2"></i> SFX & Sound Design</li>
+                        </ul>
+                    </article>
+
+                    <!-- Media Production -->
+                    <article class="glass-card rounded-2xl" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fas fa-camera-retro text-3xl text-ignite mb-6"></i>
+                        <h3 class="font-bold mb-4">Media Production</h3>
+                        <p class="text-gray-500 text-sm mb-6">Professional video coverage, high-end editing, and cinematic Commercial Documentaries.</p>
+                        <ul class="text-[10px] uppercase tracking-widest font-bold text-gray-400 space-y-2">
+                            <li><i class="fas fa-check text-ignite mr-2"></i> Video Coverage</li>
+                            <li><i class="fas fa-check text-ignite mr-2"></i> Commercial Docs</li>
+                        </ul>
+                    </article>
+
+                    <!-- Social Media Management -->
+                    <article class="glass-card rounded-2xl" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-users-cog text-3xl text-ignite mb-6"></i>
+                        <h3 class="font-bold mb-4">End-to-End SMM</h3>
+                        <p class="text-gray-500 text-sm mb-6">Complete Social Media Management services. We handle your entire digital presence so you don't have to.</p>
+                        <ul class="text-[10px] uppercase tracking-widest font-bold text-gray-400 space-y-2">
+                            <li><i class="fas fa-check text-ignite mr-2"></i> Account Growth</li>
+                            <li><i class="fas fa-check text-ignite mr-2"></i> Community Management</li>
+                        </ul>
+                    </article>
+
+                    <!-- Influencer Marketing -->
+                    <article class="glass-card rounded-2xl" data-aos="fade-up" data-aos-delay="300">
+                        <i class="fas fa-bullhorn text-3xl text-ignite mb-6"></i>
+                        <h3 class="font-bold mb-4">Influencer Marketing</h3>
+                        <p class="text-gray-500 text-sm mb-6">Strategic partnerships and influencer campaigns to amplify your brand authority and reach.</p>
+                        <ul class="text-[10px] uppercase tracking-widest font-bold text-gray-400 space-y-2">
+                            <li><i class="fas fa-check text-ignite mr-2"></i> Talent Scouting</li>
+                            <li><i class="fas fa-check text-ignite mr-2"></i> Campaign Management</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Packages Section -->
+        <section id="packages" class="py-24">
+            <div class="wrapper">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="font-extrabold mb-4">Partnership Models</h2>
+                    <p class="text-gray-500">Flexible solutions for startups and established enterprises.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+                    <!-- Project Level -->
+                    <div class="glass-card rounded-3xl" data-aos="fade-up" data-aos-delay="100">
+                        <span class="text-[10px] font-black uppercase tracking-widest text-gray-500 mb-4 block">Execution</span>
+                        <h4 class="text-2xl font-bold mb-6">Project-Level Packages</h4>
+                        <p class="text-gray-500 text-sm mb-8">One-time specialized services for specific production or campaign needs.</p>
+                        <ul class="space-y-4 mb-10 text-sm text-gray-300">
+                            <li><i class="fas fa-bolt text-ignite mr-3"></i> Single Ad Production</li>
+                            <li><i class="fas fa-bolt text-ignite mr-3"></i> Event Coverage</li>
+                            <li><i class="fas fa-bolt text-ignite mr-3"></i> Commercial Documentaries</li>
+                        </ul>
+                        <a href="#contact" onclick="setInterest('Project-Level Package')" class="block text-center py-4 border border-white/10 rounded-xl text-[10px] font-bold uppercase tracking-widest hover:bg-white/5 transition-all">Enquire</a>
+                    </div>
+
+                    <!-- Monthly / Growth -->
+                    <div class="glass-card rounded-3xl border-orange-500/30 relative overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                        <div class="absolute top-4 right-4 bg-ignite px-3 py-1 rounded text-[8px] font-black uppercase tracking-widest">Popular</div>
+                        <span class="text-[10px] font-black uppercase tracking-widest text-orange-400 mb-4 block">Growth</span>
+                        <h4 class="text-2xl font-bold mb-6">Monthly Packages</h4>
+                        <p class="text-gray-500 text-sm mb-8">Full-service integration with yearly billing options for maximum growth.</p>
+                        <ul class="space-y-4 mb-10 text-sm text-gray-300">
+                            <li><i class="fas fa-star text-ignite mr-3"></i> Continuous Content Engine</li>
+                            <li><i class="fas fa-star text-ignite mr-3"></i> Ad Campaign Management</li>
+                            <li><i class="fas fa-star text-ignite mr-3"></i> Priority Yearly Billing</li>
+                        </ul>
+                        <a href="#contact" onclick="setInterest('Monthly Growth Package')" class="block text-center py-4 bg-ignite rounded-xl text-[10px] font-bold uppercase tracking-widest">Apply Now</a>
+                    </div>
+
+                    <!-- Customized -->
+                    <div class="glass-card rounded-3xl" data-aos="fade-up" data-aos-delay="300">
+                        <span class="text-[10px] font-black uppercase tracking-widest text-gray-500 mb-4 block">Elite</span>
+                        <h4 class="text-2xl font-bold mb-6">Customized Package</h4>
+                        <p class="text-gray-500 text-sm mb-8">Bespoke holistic solutions taking your brand from raw strategy to proven results.</p>
+                        <ul class="space-y-4 mb-10 text-sm text-gray-300">
+                            <li><i class="fas fa-chess-knight text-ignite mr-3"></i> Roadmap Strategy</li>
+                            <li><i class="fas fa-chess-knight text-ignite mr-3"></i> Dedicated Account Team</li>
+                            <li><i class="fas fa-chess-knight text-ignite mr-3"></i> Scaled Performance Results</li>
+                        </ul>
+                        <a href="#contact" onclick="setInterest('Customized Strategy-to-Results')" class="block text-center py-4 border border-white/10 rounded-xl text-[10px] font-bold uppercase tracking-widest hover:bg-white/5 transition-all">Consult Team</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 bg-[#080808] border-t border-white/5">
+            <div class="wrapper grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+                <div data-aos="fade-right">
+                    <h2 class="font-extrabold mb-6">Ready to <span class="text-ignite">Ignite?</span></h2>
+                    <p class="text-gray-400 mb-8">Drop your WhatsApp number below. Our team typically reaches out within 24 hours to discuss your project.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <i class="fab fa-whatsapp text-ignite"></i>
+                            <span class="font-bold text-sm">Direct WhatsApp Support Available</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl" data-aos="zoom-in">
+                    <form 
+                        action="https://formspree.io/f/YOUR_FORM_ID_HERE" 
+                        method="POST"
+                        class="space-y-5" 
+                        id="contactForm"
+                    >
+                        <!-- Note: Replace 'YOUR_FORM_ID_HERE' with your actual Formspree endpoint or backend URL -->
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="text-[10px] uppercase font-black text-gray-500 mb-2 block tracking-widest">Name</label>
+                                <input type="text" name="name" required class="w-full bg-white/5 border border-white/10 p-4 rounded-xl focus:border-ignite outline-none transition-all text-white">
+                            </div>
+                            <div>
+                                <label class="text-[10px] uppercase font-black text-gray-500 mb-2 block tracking-widest">WhatsApp Number</label>
+                                <div class="flex gap-2 relative">
+                                    <!-- Custom Country Code Dropdown -->
+                                    <div class="custom-select-wrapper w-[90px]" id="countrySelectWrapper">
+                                        <div class="custom-select-trigger h-full !p-3 !rounded-xl" id="countryTrigger">
+                                            <span id="countryValue" class="text-sm font-bold">+91</span>
+                                            <i class="fas fa-chevron-down text-[8px] text-ignite"></i>
+                                        </div>
+                                        <div class="custom-options" id="countryOptions">
+                                            <div class="custom-optgroup-label">Common</div>
+                                            <div class="custom-option" data-value="+91">🇮🇳 +91</div>
+                                            <div class="custom-option" data-value="+1">🇺🇸 +1</div>
+                                            <div class="custom-option" data-value="+44">🇬🇧 +44</div>
+                                            <div class="custom-option" data-value="+971">🇦🇪 +971</div>
+                                            <div class="custom-optgroup-label">Others</div>
+                                            <div class="custom-option" data-value="+61">🇦🇺 +61</div>
+                                            <div class="custom-option" data-value="+1">🇨🇦 +1</div>
+                                            <div class="custom-option" data-value="+49">🇩🇪 +49</div>
+                                            <div class="custom-option" data-value="+33">🇫🇷 +33</div>
+                                            <div class="custom-option" data-value="+65">🇸🇬 +65</div>
+                                            <div class="custom-option" data-value="+81">🇯🇵 +81</div>
+                                        </div>
+                                    </div>
+                                    <input type="hidden" name="country_code" id="hiddenCountryInput" value="+91">
+                                    <input type="tel" name="whatsapp" required placeholder="Number" class="flex-1 bg-white/5 border border-white/10 p-4 rounded-xl focus:border-ignite outline-none transition-all text-white">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="text-[10px] uppercase font-black text-gray-500 mb-2 block tracking-widest">Interested In</label>
+                            
+                            <!-- Custom UI Select Replacement -->
+                            <div class="custom-select-wrapper">
+                                <div class="custom-select-trigger" id="interestTrigger">
+                                    <span id="interestValue">Select a Service or Package</span>
+                                    <i class="fas fa-chevron-down text-[10px] text-ignite transition-transform duration-300"></i>
+                                </div>
+                                <div class="custom-options" id="interestOptions">
+                                    <div class="custom-optgroup-label">Core Services</div>
+                                    <div class="custom-option" data-value="Content Creation">Content Creation</div>
+                                    <div class="custom-option" data-value="Ads Production">Ads Production</div>
+                                    <div class="custom-option" data-value="Video Editing">Video Editing</div>
+                                    <div class="custom-option" data-value="Media Production">Media Production</div>
+                                    <div class="custom-option" data-value="Social Media Management">Social Media Management</div>
+                                    <div class="custom-option" data-value="Influencer Marketing">Influencer Marketing</div>
+                                    
+                                    <div class="custom-optgroup-label">Partnership Models</div>
+                                    <div class="custom-option" data-value="Project-Level Package">Project-Level Package</div>
+                                    <div class="custom-option" data-value="Monthly Growth Package">Monthly Growth Package</div>
+                                    <div class="custom-option" data-value="Customized Strategy-to-Results">Customized (Strategy-to-Results)</div>
+                                    
+                                    <div class="custom-option" data-value="Other">Other / General Inquiry</div>
+                                </div>
+                            </div>
+                            <!-- Hidden input to store the actual value for Formspree -->
+                            <input type="hidden" name="interest" id="hiddenInterestInput" required>
+                        </div>
+
+                        <div>
+                            <label class="text-[10px] uppercase font-black text-gray-500 mb-2 block tracking-widest">Message</label>
+                            <textarea name="message" rows="4" required class="w-full bg-white/5 border border-white/10 p-4 rounded-xl focus:border-ignite outline-none transition-all text-white" placeholder="Tell us about your brand..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary w-full rounded-xl py-6 text-[11px] uppercase tracking-[0.3em]">Send WhatsApp Request</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/5">
+        <div class="wrapper flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-3">
+                <span class="text-sm font-bold uppercase tracking-tighter">Agun <span class="text-ignite">Medias</span></span>
+            </div>
+            <p class="text-gray-600 text-[10px] uppercase tracking-widest font-bold">Service Provider | Digital Marketing & Media Production</p>
+            <div class="flex gap-6 text-gray-500 text-[10px] font-bold uppercase tracking-widest">
+                <span>© 2026 Agun Medias</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            easing: 'ease-out-quad'
+        });
+
+        // --- Generic Dropdown Logic Helper ---
+        function setupDropdown(triggerId, optionsContainerId, hiddenInputId, displayId) {
+            const trigger = document.getElementById(triggerId);
+            const container = document.getElementById(optionsContainerId);
+            const hiddenInput = document.getElementById(hiddenInputId);
+            const display = document.getElementById(displayId);
+            const wrapper = trigger.parentElement;
+            const options = container.querySelectorAll('.custom-option');
+
+            trigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                // Close other open dropdowns first
+                document.querySelectorAll('.custom-select-wrapper').forEach(w => {
+                    if (w !== wrapper) w.classList.remove('open');
+                });
+                wrapper.classList.toggle('open');
+            });
+
+            options.forEach(opt => {
+                opt.addEventListener('click', function() {
+                    const val = this.getAttribute('data-value');
+                    hiddenInput.value = val;
+                    display.innerText = this.innerText.split(' ').pop(); // Just show code for country, full for others
+                    if (triggerId === 'interestTrigger') {
+                         display.innerText = this.innerText;
+                         display.style.color = '#fff';
+                    }
+                    
+                    options.forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                    wrapper.classList.remove('open');
+                });
+            });
+
+            return { trigger, wrapper };
+        }
+
+        // Setup Interest Dropdown
+        setupDropdown('interestTrigger', 'interestOptions', 'hiddenInterestInput', 'interestValue');
+        
+        // Setup Country Code Dropdown
+        setupDropdown('countryTrigger', 'countryOptions', 'hiddenCountryInput', 'countryValue');
+
+        // Close all dropdowns when clicking outside
+        window.addEventListener('click', () => {
+            document.querySelectorAll('.custom-select-wrapper').forEach(w => w.classList.remove('open'));
+        });
+
+        // External helper to set dropdown value (from package buttons)
+        function setInterest(value) {
+            const options = document.querySelectorAll('#interestOptions .custom-option');
+            const targetOpt = Array.from(options).find(opt => opt.getAttribute('data-value') === value);
+            if (targetOpt) {
+                targetOpt.click();
+                document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' });
+                const trigger = document.getElementById('interestTrigger');
+                trigger.style.borderColor = '#F26522';
+                setTimeout(() => { trigger.style.borderColor = 'rgba(255, 255, 255, 0.1)'; }, 1000);
+            }
+        }
+
+        // Sticky Header effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.style.padding = '10px 0';
+                header.style.background = 'rgba(5, 5, 5, 0.95)';
+            } else {
+                header.style.padding = '20px 0';
+                header.style.background = 'rgba(5, 5, 5, 0.85)';
+            }
+        });
+
+        // Contact Form Handling
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const interestInput = document.getElementById('hiddenInterestInput');
+            const interestTrigger = document.getElementById('interestTrigger');
+            
+            if(!interestInput.value) {
+                interestTrigger.style.borderColor = '#ef4444';
+                return;
+            }
+
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            const form = e.target;
+            const data = new FormData(form);
+            
+            btn.innerText = "SENDING...";
+            btn.disabled = true;
+
+            try {
+                const response = await fetch(form.action, {
+                    method: form.method,
+                    body: data,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    btn.innerText = "REQUEST SENT";
+                    btn.style.background = "#22c55e";
+                    form.reset();
+                    document.getElementById('interestValue').innerText = "Select a Service or Package";
+                    document.getElementById('interestValue').style.color = 'rgba(255, 255, 255, 0.4)';
+                    interestInput.value = "";
+                    setTimeout(() => {
+                        btn.innerText = originalText;
+                        btn.style.background = "#F26522";
+                        btn.disabled = false;
+                    }, 5000);
+                } else {
+                    throw new Error();
+                }
+            } catch (error) {
+                btn.innerText = "ERROR TRY AGAIN";
+                btn.style.background = "#ef4444";
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.background = "#F26522";
+                    btn.disabled = false;
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
